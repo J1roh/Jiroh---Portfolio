@@ -1,0 +1,98 @@
+/* Hallmark · shape: Bento Grid · genre: editorial · theme: Studio (deal 1/3, seed portfolio-jiroh-designer-editor-4d95·0a20eb2f·2026-11-12·r0) · job: hire · draw: bb5922
+ * hero: Corridor · nav: masthead · footer: colophon block · imagery: the owner's own work, 6 pieces, true colour; one photo slot (the desk) awaiting the owner's file · signature: the Jiroh mark typed in glyphs as a printer's proof, with its construction guides
+ * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the hero carried guides, a clear-space box and readouts; cut to two guides and one readout so the mark stays the subject */
+/* Hallmark · hero-review: fix · 5 findings · 5 resolved (the mark printed solid in ink over the typed field; the box cut and the readout named Mark; the head carries the six crafts and the one desk; narrow keeps the links and drops the masthead action; the head holds two lines at 1280 and 1440) */
+/* Hallmark · render: manual, Playwright shots in .hallmark/shots (sloplint's render tier needs puppeteer-core, not installed) */
+/* Hallmark · dismissed 26b · the controls' eight states, :active included, are set once in tokens/concepts/concept-base.css; this file only restyles the printed shape */
+/* Hallmark · dismissed 28a · the hero's visual is a canvas and the solid mark a CSS mask; the first <img> is the bento's Garnier email, below the fold */
+
+/* The proof: a dot grid under a fine grain, on the hero, nav and footer only; faded before the next section. */
+.studio-proof {
+  background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
+  background-size: 160px 160px, 24px 24px;
+}
+
+/* Crop marks: eight 1px ticks set off the corners of every printed piece. */
+.studio-crop { position: relative; --l: 8px; --o: 10px; }
+.studio-crop::before {
+  content: ""; position: absolute; inset: calc(-1 * var(--o)); pointer-events: none;
+  background:
+    linear-gradient(var(--color-mark), var(--color-mark)) 0 var(--o) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 0 / 1px var(--l) no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) 100% var(--o) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 0 / 1px var(--l) no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) 0 calc(100% - var(--o)) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 100% / 1px var(--l) no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) 100% calc(100% - var(--o)) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 100% / 1px var(--l) no-repeat;
+}
+
+/* Printed controls: an ink border with a second rule inset; the one filled action is orange. */
+[data-scheme="studio"] .c-btn { position: relative; border-radius: 2px; border-color: var(--color-ink); }
+[data-scheme="studio"] .c-btn::after { content: ""; position: absolute; inset: 2px; border: var(--rule-hair) solid var(--color-mark); pointer-events: none; }
+[data-scheme="studio"] .c-btn:hover { background: var(--color-paper-2); border-color: var(--color-ink); }
+[data-scheme="studio"] .c-btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+[data-scheme="studio"] .c-btn--primary::after { border-color: color-mix(in oklab, var(--color-ink) 40%, transparent); }
+[data-scheme="studio"] .c-btn--primary:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+[data-scheme="studio"] a:hover { text-decoration-color: var(--color-accent); }
+
+/* Masthead: the wordmark large and centred over an ink rule, the links and the one action at the edges. */
+.studio-nav { border-bottom: var(--rule-hair) solid var(--color-ink); }
+.studio-nav__row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 80px; }
+.studio-nav__links { display: flex; gap: var(--space-5); font-size: var(--text-md); }
+.studio-nav__links a { text-decoration: none; color: var(--color-ink-2); }
+.studio-nav__links a:hover { color: var(--color-ink); text-decoration: underline; }
+.studio-nav__brand { font-family: var(--font-display); font-size: var(--text-title-l); letter-spacing: var(--tracking-display); text-decoration: none; }
+.studio-nav__action { justify-self: end; }
+@media (max-width: 60rem) {
+  /* Narrow: the wordmark and the two links; the hero's own action is the one enquiry control on the first screen. */
+  .studio-nav__row { grid-template-columns: auto minmax(0, 1fr); min-height: 64px; column-gap: var(--space-5); }
+  .studio-nav__links { justify-content: end; }
+  .studio-nav__brand { order: -1; }
+  .studio-nav__action { display: none; }
+}
+
+/* Corridor hero: fills the first screen; one centred column, the mark on the proof, the head at its foot. */
+.studio-hero { min-height: calc(100dvh - 81px); display: grid; align-content: center; padding-block: var(--space-6) var(--space-8); }
+.studio-hero__column { width: min(100%, 44rem); margin-inline: auto; display: grid; gap: var(--space-6); }
+.studio-hero__text { display: grid; gap: var(--space-5); }
+.studio-hero__head { max-width: 15ch; }
+.studio-hero__line { max-width: 40ch; }
+
+/* The mark on its proof: the ASCII sculpture draws the logo in ink over a faint field; two orange guides measure it.
+   The field is 11:5 and never taller than 40% of the screen, so the head and the actions stay above the fold. */
+.studio-mark {
+  position: relative; aspect-ratio: 11 / 5; width: min(100%, calc(40dvh * 11 / 5)); margin-inline: auto;
+  --mark-x: 22%; --mark-w: 56%; --mark-top: 12%;
+  /* The mark's own ratio (1702 × 1068) across the 11:5 field. */
+  --mark-h: calc(var(--mark-w) * 0.6275 * 11 / 5);
+}
+.studio-mark__field { position: absolute; inset: 0; }
+/* The typed field prints faint, its typed mark a tone darker; the mark itself is printed solid in ink over it. */
+.studio-mark .ascii-sculpture { --sculpture-field: var(--color-paper-3); --sculpture-edge: var(--color-rule); --sculpture-body: var(--color-rule); }
+.studio-mark__ink {
+  position: absolute; left: var(--mark-x); top: var(--mark-top); width: var(--mark-w); height: var(--mark-h);
+  background: var(--color-ink);
+  mask: var(--mark-src) center / contain no-repeat; -webkit-mask: var(--mark-src) center / contain no-repeat;
+}
+.studio-mark .ascii-sculpture__canvas { width: 100%; height: 100%; }
+.studio-guide { position: absolute; left: 0; right: 0; height: var(--rule-hair); background: var(--color-accent); pointer-events: none; }
+.studio-guide--cap { top: var(--mark-top); }
+.studio-guide--base { top: calc(var(--mark-top) + var(--mark-h)); }
+.studio-guide__label { position: absolute; right: 0; bottom: var(--space-1); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.studio-guide--base .studio-guide__label { bottom: auto; top: var(--space-1); }
+.studio-mark__readout { position: absolute; left: var(--mark-x); top: calc(var(--mark-top) + var(--mark-h) + var(--space-2)); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 60rem) { .studio-hero { min-height: 0; } .studio-mark__readout { display: none; } }
+@media (max-width: 40rem) {
+  /* A taller field on a phone, so the mark keeps its size and its guides their room. */
+  .studio-mark { aspect-ratio: 4 / 3; width: 100%; --mark-x: 12%; --mark-w: 76%; --mark-top: 18%; --mark-h: calc(var(--mark-w) * 0.6275 * 4 / 3); }
+}
+
+/* Colophon footer: one paragraph of credits, the links beneath, on the proof. */
+.studio-footer { margin-top: var(--section-gap); padding-block: var(--space-8); border-top: var(--rule-hair) solid var(--color-ink); }
+.studio-footer__row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); row-gap: var(--space-5); }
+.studio-footer__colophon { max-width: 52ch; color: var(--color-ink-2); }
+.studio-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-content: start; justify-content: end; }
+.studio-footer__links a { color: var(--color-ink-2); }
+@media (max-width: 60rem) { .studio-footer__row { grid-template-columns: minmax(0, 1fr); } .studio-footer__links { justify-content: start; } }

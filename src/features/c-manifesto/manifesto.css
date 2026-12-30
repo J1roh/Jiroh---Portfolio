@@ -1,0 +1,45 @@
+/* Hallmark · shape: Feature Stack · genre: editorial · theme: Manifesto (deal 2/3, seed portfolio-jiroh-designer-editor-4d95·0a20eb2f·2026-11-12·r0) · job: hire · draw: 0a2456
+ * hero: Poster · nav: slab · footer: letter close · imagery: the owner's own work, true colour, as product · signature: the red word that changes craft
+ * axes: dark/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · dismissed 28a · the hero is type over a canvas; the first <img> sits below the fold and may load lazily */
+/* Manifesto, the frame and the first screen: slab nav, poster hero, controls. Sections are in manifesto-sections.css.
+   Tokens and the Hallmark stamp are in tokens/concepts/manifesto.css. */
+
+/* The glyph field is the paper: the fixed backdrop shows through, so nothing above it paints its own ground. */
+:root[data-scheme="manifesto"] body, div[data-scheme="manifesto"] { background: transparent; }
+[data-scheme="manifesto"] .glyph-backdrop { opacity: 0.5; }
+
+/* Square, heavy controls; the one filled action is the fighting red. */
+[data-scheme="manifesto"] .c-btn { border-radius: 0; border-color: var(--color-ink); text-transform: uppercase; letter-spacing: 0.04em; font-size: var(--text-sm); }
+[data-scheme="manifesto"] .c-btn:hover { background: var(--color-ink); color: var(--color-paper); }
+[data-scheme="manifesto"] .c-btn--primary:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-accent-ink); }
+[data-scheme="manifesto"] h2 { text-transform: uppercase; line-height: 1; text-wrap: balance; }
+
+/* Slab nav: one band, the wordmark in poster capitals, a 4px ink bar beneath. */
+.manifesto-nav { border-bottom: var(--rule-bar) solid var(--color-ink); background: var(--color-paper); }
+.manifesto-nav__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-7); min-height: 72px; }
+.manifesto-nav__brand { font-family: var(--font-display); font-size: var(--text-title-l); text-transform: uppercase; letter-spacing: var(--tracking-display); text-decoration: none; }
+.manifesto-nav__links { display: flex; gap: var(--space-5); justify-content: end; font-size: var(--text-md); }
+.manifesto-nav__links a { text-decoration: none; color: var(--color-ink-2); }
+.manifesto-nav__links a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+@media (max-width: 40rem) {
+  /* Narrow: the wordmark and the links; the hero's own action is the enquiry control on the first screen. */
+  .manifesto-nav .c-btn.manifesto-nav__action { display: none; }
+  .manifesto-nav__row { grid-template-columns: auto minmax(0, 1fr); min-height: 60px; }
+}
+
+/* Poster hero: the sentence fills the first screen, the line and the actions at its foot under a hairline. */
+.manifesto-hero { min-height: calc(100dvh - 76px); display: grid; align-content: end; padding-block: var(--space-7) var(--space-8); }
+.manifesto-hero__inner { display: grid; gap: var(--space-7); }
+.manifesto-hero__poster {
+  max-width: none; font-size: var(--text-poster); line-height: var(--lh-tight); text-transform: uppercase; text-wrap: initial;
+}
+.manifesto-hero__word { color: var(--color-accent-text); }
+.manifesto-hero__foot {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--gap-columns); row-gap: var(--space-5);
+  padding-top: var(--space-5); border-top: var(--rule-hair) solid var(--color-rule);
+}
+@media (max-width: 60rem) {
+  .manifesto-hero { min-height: 0; padding-top: var(--space-8); }
+  .manifesto-hero__foot { grid-template-columns: minmax(0, 1fr); }
+}

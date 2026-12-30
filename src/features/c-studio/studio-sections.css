@@ -1,0 +1,91 @@
+/* Studio, the sections under the hero: bento, case, crafts, desk, close. Tokens and the proof are in studio.css. */
+
+/* Bento: six prints on the twelve columns, rows of 300px; the lead tile three rows tall. */
+.studio-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 300px; gap: var(--space-8) var(--gap-columns); }
+.studio-tile { min-width: 0; }
+.studio-tile__link { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-4); height: 100%; text-decoration: none; }
+.studio-tile__link:active .studio-tile__print { transform: translateY(1px); }
+.studio-tile__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+.studio-tile__print { display: block; min-height: 0; overflow: clip; border-radius: var(--radius-card); background: var(--color-paper-2); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.studio-tile__print img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.studio-tile__caption { display: grid; gap: var(--space-1); }
+.studio-tile__title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); letter-spacing: -0.005em; line-height: 1.2; }
+.studio-tile__link:hover .studio-tile__title { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.14em; }
+.studio-work__all { margin-top: var(--space-7); }
+@media (max-width: 60rem) {
+  .studio-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 260px; gap: var(--space-6) var(--gap-columns); }
+  .studio-tile { grid-area: auto !important; }
+}
+@media (max-width: 40rem) { .studio-bento { grid-template-columns: minmax(0, 1fr); } }
+
+/* Case: the facts left on five columns, the email on its sheet right on six, an orange redline reading the ratio. */
+.studio-case__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-8); row-gap: var(--space-7); align-items: start; }
+.studio-case__text { display: grid; gap: var(--space-5); align-content: start; position: sticky; top: var(--space-7); }
+.studio-sheet { margin-top: var(--space-3); }
+.studio-sheet__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--gap-columns); padding-block: var(--space-3); }
+.studio-sheet__row dd { margin: 0; font-variant-numeric: tabular-nums; }
+.studio-case__proof { position: relative; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); justify-self: center; }
+.studio-case__sheet {
+  display: block; width: min(100%, 600px); overflow: clip;
+  background: var(--color-paper-hi); border-radius: 2px; box-shadow: var(--shadow-sheet);
+  --o: 14px; --l: 12px;
+}
+/* The sheet is a fixed window on the email; the steps slide it from the top to the last line. */
+.studio-case__sheet { grid-column: 1; grid-row: 2; aspect-ratio: 600 / 820; }
+.studio-case__sheet img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--read, 0%); transition: object-position var(--dur-long) var(--easing-in-out); }
+.studio-redline { grid-column: 2; grid-row: 2; }
+
+/* Steps: four ruled rows; the one in hand turns the redline's orange. */
+.studio-steps { margin: 0; padding: 0; list-style: none; }
+.studio-steps__row { display: grid; grid-template-columns: 4ch minmax(0, 1fr); padding-block: var(--space-3); color: var(--color-muted); transition: color var(--dur-short) var(--ease-reveal); }
+.studio-steps__num { font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.studio-steps__row[data-on="true"] { color: var(--color-ink); }
+.studio-steps__row[data-on="true"] .studio-steps__num { color: var(--color-accent-deep); }
+
+/* Notification: the slip the email arrives as, a hairline card on the proof paper, ruled orange while it is the step. */
+.studio-notice { grid-column: 1; grid-row: 1; display: grid; gap: var(--space-2); width: min(100%, 600px); margin-bottom: var(--space-6); }
+.studio-notice__card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-4); row-gap: var(--space-1); align-items: center;
+  padding: var(--space-4); background: var(--color-paper-hi); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);
+  transition: border-color var(--dur-short) var(--ease-reveal);
+}
+.studio-notice[data-on="true"] .studio-notice__card { border-color: var(--color-accent); }
+.studio-notice__badge {
+  grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px;
+  border: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-medium);
+}
+.studio-notice__top { display: flex; justify-content: space-between; gap: var(--space-3); margin: 0; }
+.studio-notice__subject { margin: 0; color: var(--color-ink-2); }
+.studio-redline { position: relative; width: var(--rule-hair); background: var(--color-accent); }
+.studio-redline::before, .studio-redline::after { content: ""; position: absolute; left: -5px; width: 11px; height: var(--rule-hair); background: var(--color-accent); }
+.studio-redline::before { top: 0; } .studio-redline::after { bottom: 0; }
+.studio-redline__label { position: absolute; left: var(--space-3); top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: left center; white-space: nowrap; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 60rem) {
+  .studio-case__grid { grid-template-columns: minmax(0, 1fr); }
+  .studio-case__text { position: static; }
+  .studio-case__proof { justify-self: start; }
+  .studio-case__sheet { max-height: 560px; }
+}
+
+/* Crafts: Rows, the title on five columns, its line on the rest. */
+.studio-craft { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-5); }
+.studio-craft__title { font-size: var(--text-section); }
+.studio-craft__line { font-size: var(--text-lead); color: var(--color-ink-2); }
+@media (max-width: 60rem) { .studio-craft { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); } }
+
+/* Desk: the place left on five columns, the tools by group right on six. */
+.studio-desk__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-8); row-gap: var(--space-7); align-items: start; }
+.studio-desk__text { display: grid; gap: var(--space-5); }
+.studio-desk__reply { color: var(--color-ink-2); }
+.studio-tools__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--gap-columns); padding-block: var(--space-4); }
+.studio-tools__group { font-family: var(--font-display); font-size: var(--text-title); letter-spacing: -0.005em; line-height: 1.2; }
+.studio-tools__names { margin: 0; color: var(--color-ink-2); }
+@media (max-width: 60rem) { .studio-desk__grid, .studio-tools__row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Close: the address set in the display face, the ask above it, the one filled action beneath. */
+.studio-close { display: grid; }
+.studio-close .container { display: grid; gap: var(--space-5); justify-items: start; }
+.studio-close__address { font-family: var(--font-display); font-size: var(--text-display); letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: anywhere; }
+.studio-close__address a { text-decoration-thickness: 2px; text-underline-offset: 0.12em; text-decoration-color: var(--color-rule); }
+.studio-close__address a:hover { text-decoration-color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) { .studio-case__sheet img { transition: none; } }

@@ -1,0 +1,47 @@
+/* Hallmark · shape: Split Studio · genre: atmospheric · theme: Darkroom, amber (manual swap for the deal's Carnival, seed portfolio-jiroh-designer-editor-4d95·0a20eb2f·2026-11-12·r0) · job: hire · draw: 38a13e
+ * hero: Ledge · nav: edge-aligned (swap: the draw's search-led bar has nothing to search) · footer: letter close · imagery: the owner's own work, true colour, as product · signature: the ASCII logo sculpture as the hero's field, lit like a print
+ * axes: dark/display-condensed/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · dismissed 28a · the hero is type over a canvas; the first <img> sits below the fold and may load lazily */
+/* Darkroom, the frame and the first screen: edge nav, ledge hero, controls. Sections are in darkroom-sections.css.
+   Tokens and the Hallmark stamp are in tokens/concepts/darkroom.css. */
+
+/* Square controls with a hairline; the one filled action is the amber safelight. */
+[data-scheme="darkroom"] .c-btn { border-radius: 0; border-color: var(--color-rule); }
+[data-scheme="darkroom"] .c-btn:hover { border-color: var(--color-ink); background: var(--color-paper-2); }
+[data-scheme="darkroom"] .c-btn--primary:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-ink); }
+[data-scheme="darkroom"] h1, [data-scheme="darkroom"] h2 { text-transform: uppercase; line-height: 1; text-wrap: balance; }
+[data-scheme="darkroom"] a:hover { text-decoration-color: var(--color-accent); }
+
+/* Edge nav: no band and no rule, over the hero's field. */
+.darkroom-nav { position: relative; z-index: 1; }
+.darkroom-nav__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-7); min-height: 72px; }
+.darkroom-nav__brand {
+  font-family: var(--font-display); font-weight: 400; font-size: var(--text-title-l); text-transform: uppercase;
+  letter-spacing: 0.08em; text-decoration: none;
+}
+.darkroom-nav__links { display: flex; gap: var(--space-5); justify-content: end; font-size: var(--text-md); }
+.darkroom-nav__links a { text-decoration: none; color: var(--color-ink-2); }
+.darkroom-nav__links a:hover { color: var(--color-ink); text-decoration: underline; }
+@media (max-width: 40rem) {
+  .darkroom-nav .c-btn.darkroom-nav__action { display: none; }
+  .darkroom-nav__row { grid-template-columns: auto minmax(0, 1fr); min-height: 60px; }
+}
+
+/* Ledge hero: the sculpture is the whole first screen; the text sits on a hairline ledge at its foot. */
+.darkroom-hero { position: relative; min-height: calc(100dvh - 72px); display: grid; align-content: end; margin-top: -72px; padding-top: 72px; }
+.darkroom-hero__field { position: absolute; inset: 0; }
+.darkroom-hero .ascii-sculpture { --sculpture-field: var(--color-field); --sculpture-edge: var(--color-accent-deep); --sculpture-body: var(--color-accent); }
+.darkroom-hero__field .ascii-sculpture__canvas { width: 100%; height: 100%; }
+.darkroom-hero__ledge {
+  position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end;
+  column-gap: var(--gap-columns); row-gap: var(--space-5);
+  padding-block: var(--space-6) var(--space-8); border-top: var(--rule-hair) solid var(--color-rule);
+  background: linear-gradient(to top, var(--color-paper) 55%, color-mix(in oklab, var(--color-paper) 0%, transparent));
+}
+.darkroom-hero__head { max-width: 16ch; font-size: var(--text-display); }
+.darkroom-hero__side { display: grid; gap: var(--space-5); }
+@media (max-width: 60rem) {
+  .darkroom-hero { min-height: 0; padding-top: calc(72px + 56vw); }
+  .darkroom-hero__field { bottom: auto; height: calc(72px + 60vw); }
+  .darkroom-hero__ledge { grid-template-columns: minmax(0, 1fr); }
+}

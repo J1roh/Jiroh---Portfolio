@@ -1,0 +1,126 @@
+{
+  "index": {
+    "title": "Three directions — Jiroh",
+    "description": "Three live Home concepts for the redesign: Studio, Manifesto, Darkroom.",
+    "head": "Three directions",
+    "line": "Each is a full Home built from the same work. Pick one; the whole site follows it.",
+    "open": "Open",
+    "back": "All concepts",
+    "items": [
+      { "slug": "studio", "name": "A. Studio", "line": "Proof paper, blue-black ink, serif heads, crop marks. The ASCII mark drawn as a printer's proof." },
+      { "slug": "manifesto", "name": "B. Manifesto", "line": "Warm black, poster capitals, one red word that changes craft. The glyph field as the paper." },
+      { "slug": "darkroom", "name": "C. Darkroom", "line": "Print black, hairline capitals, one amber safelight. The ASCII sculpture back as the hero." }
+    ]
+  },
+  "shared": {
+    "brand": "Jiroh",
+    "name": "Jiroh Daniel F. Bontilao",
+    "place": "Cagayan de Oro, Philippines",
+    "zone": "UTC+8",
+    "email": "contact@jiroh.works",
+    "reply": "I reply within two working days.",
+    "nav": [
+      { "label": "Work", "href": "#work" },
+      { "label": "Crafts", "href": "#crafts" }
+    ],
+    "enquire": { "label": "Start an enquiry", "href": "/enquire" },
+    "seeWork": { "label": "See the work", "href": "#work" },
+    "note": "Work shown with its original assets. Agency work credited to Medialuv.",
+    "viaMedialuv": "via Medialuv",
+    "crafts": [
+      { "label": "Email", "word": "emails" },
+      { "label": "Graphic", "word": "ads" },
+      { "label": "Motion", "word": "animations" },
+      { "label": "Video", "word": "videos" },
+      { "label": "Web", "word": "websites" },
+      { "label": "Games", "word": "games" }
+    ],
+    "record": [
+      { "name": "Garnier", "what": "Email campaigns", "via": true, "year": "2026" },
+      { "name": "Thayers", "what": "Email campaigns", "via": true, "year": "2026" },
+      { "name": "Atlas Air", "what": "Creative, decks and video updates", "via": true, "year": "2026" },
+      { "name": "Robert Roy Dela Serna", "what": "Bilingual website", "via": false, "year": "2026" },
+      { "name": "RealSim Gear", "what": "Long and short form video", "via": false, "year": "2025 to 2026" },
+      { "name": "CS 180 Student Research", "what": "Motion graphics", "via": false, "year": "" },
+      { "name": "Game Theory Tables", "what": "Animated email", "via": false, "year": "" },
+      { "name": "Billfish Gear", "what": "Email and reels", "via": false, "year": "" },
+      { "name": "Cannondale", "what": "Email", "via": false, "year": "" },
+      { "name": "Dispatch", "what": "Launch creative and email", "via": false, "year": "2026" }
+    ]
+  },
+  "studio": {
+    "meta": { "title": "Studio — Jiroh", "description": "Emails, ads and motion for brand launches, designed and cut from one desk in Cagayan de Oro." },
+    "hero": {
+      "markLabel": "The Jiroh mark, typed in glyphs on the proof grid",
+      "guides": ["Cap height", "Baseline", "Mark"],
+      "head": "Six crafts from one desk.",
+      "line": "Launch emails, ads, motion, video, websites and games, made in Cagayan de Oro."
+    },
+    "work": { "head": "Selected work, 2024 to 2026.", "line": "Six pieces, six crafts, each at its own size.", "all": { "label": "Every piece", "href": "/work" } },
+    "case": {
+      "head": "From notification to open.",
+      "line": "Garnier Fructis and Nutrisse for L’Oréal, via Medialuv: from the moment it lands to the last line.",
+      "steps": ["Arrives", "Opens", "Reading", "The last line"],
+      "notice": { "label": "Notifications", "brand": "Garnier", "initials": "GA", "now": "now", "subject": "Subject line TBD" },
+      "sheet": [
+        ["Client", "Garnier, L’Oréal"],
+        ["Through", "Medialuv"],
+        ["Surface", "Campaign email"]
+      ],
+      "open": { "label": "Open the full email", "href": "/work/garnier-emails" }
+    },
+    "crafts": { "head": "Six crafts, one desk." },
+    "desk": {
+      "head": "The desk, in Cagayan de Oro.",
+      "line": "Philippine time, UTC+8. Briefs come in by email; files go back through Drive, Figma or Frame.io.",
+      "photoAlt": "Jiroh’s desk: a mechanical keyboard, headphones and the monitor, lit red",
+      "toolsHead": "What the work is made with"
+    },
+    "close": { "head": "Got a launch?", "line": "Send the brief; I come back with a plan and a quote." },
+    "footer": { "colophon": "Set in Hedvig Letters Serif and Geist. Built with React, Vite and Motion." }
+  },
+  "manifesto": {
+    "meta": { "title": "Manifesto — Jiroh", "description": "I make emails, ads, animations, videos, websites and games that sell. Launch work from one desk in Cagayan de Oro." },
+    "hero": {
+      "lead": "I make",
+      "tail": "that sell.",
+      "line": "Launch emails, ads, motion and video, from one desk.",
+      "glyphs": "#%&*+=<>/?!0123456789"
+    },
+    "stack": { "head": "Six crafts.", "line": "Point at one; the work follows." },
+    "case": { "head": "The email that moves.", "line": "Game Theory Tables, an in-stock email that animates as it loads.", "open": { "label": "Open the full email", "href": "/work/animated-email" } },
+    "record": { "head": "The record.", "columns": ["Client", "What", "When"], "tbd": "TBD" },
+    "close": { "head": "Got a launch?", "line": "Send the brief. I reply within two working days." },
+    "footer": { "signoff": "Written and built in Cagayan de Oro." }
+  },
+  "darkroom": {
+    "meta": { "title": "Darkroom — Jiroh", "description": "Emails, ads, motion and video for launches, from a desk in Cagayan de Oro." },
+    "hero": {
+      "sculptureLabel": "The Jiroh mark, typed in glyphs over a field of text",
+      "phrase": "EMAILS ADS MOTION VIDEO WEBSITES GAMES ",
+      "head": "Emails, ads, motion and video for launches.",
+      "line": "Designed and cut in Cagayan de Oro. I reply within two working days."
+    },
+    "case": {
+      "head": "CS 180, three clips.",
+      "line": "Countdown, event title and the logo sting for the student research group.",
+      "plates": ["Plate 01", "Plate 02", "Plate 03"],
+      "pause": "Pause",
+      "play": "Play"
+    },
+    "index": { "head": "Every piece.", "line": "Point at a row to see it.", "columns": ["Piece", "Client", "Craft"] },
+    "sheet": {
+      "head": "The sheet.",
+      "rows": [
+        ["Based", "Cagayan de Oro, Philippines"],
+        ["Time", "UTC+8"],
+        ["Reply", "Within two working days"],
+        ["Crafts", "Email, graphic, motion, video, web, games"],
+        ["Since", "2023"],
+        ["Study", "BS Computer Science, USTP"]
+      ]
+    },
+    "close": { "head": "Write to me.", "line": "A date and what needs making is enough to start." },
+    "footer": { "signoff": "Printed from Cagayan de Oro." }
+  }
+}

@@ -1,0 +1,67 @@
+/* Hallmark · shape: Feature Stack · genre: editorial · theme: Manifesto (deal 2/3, seed portfolio-jiroh-designer-editor-4d95·0a20eb2f·2026-11-12·r0) · job: hire · draw: 0a2456
+ * hero: Poster · nav: slab · footer: letter close · imagery: the owner's own work, true colour, as product · signature: the red word that changes craft
+ * axes: dark/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Manifesto, the sections under the poster: stack, case, record, close. */
+
+/* Stack: the crafts down seven columns, the work they point at on five, held in view while the list scrolls. */
+.manifesto-stack__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-8); align-items: start; }
+.manifesto-stack__list { border-top: var(--rule-bar) solid var(--color-ink); }
+.manifesto-stack__row {
+  display: grid; grid-template-columns: 3ch minmax(0, 1fr); column-gap: var(--space-5); row-gap: var(--space-1);
+  padding-block: var(--space-4); text-decoration: none; color: var(--color-ink-2);
+}
+.manifesto-stack__num { grid-row: span 2; padding-top: 0.55em; font-size: var(--text-sm); color: var(--color-muted); }
+.manifesto-stack__craft {
+  font-family: var(--font-display); font-size: var(--text-section); line-height: var(--lh-tight);
+  text-transform: uppercase; letter-spacing: var(--tracking-display);
+  transition: color var(--dur-short) var(--ease-reveal);
+}
+.manifesto-stack__row[data-on="true"] { color: var(--color-ink); }
+.manifesto-stack__row[data-on="true"] .manifesto-stack__craft { color: var(--color-accent-text); }
+.manifesto-stack__row:active { transform: translateY(1px); }
+.manifesto-stack__row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.manifesto-stack__print { position: sticky; top: var(--space-7); margin: 0; aspect-ratio: 4 / 5; }
+.manifesto-stack__print img { object-position: top; }
+@media (max-width: 60rem) {
+  .manifesto-stack__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
+  .manifesto-stack__print { position: static; order: -1; aspect-ratio: 4 / 3; }
+}
+
+/* Case: the text on five columns, the email at its sent width on the rest, cut to a tall window. */
+.manifesto-case__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-8); row-gap: var(--space-7); align-items: start; }
+.manifesto-case__text { display: grid; gap: var(--space-5); align-content: start; }
+.manifesto-case__email { width: min(100%, 600px); aspect-ratio: 600 / 820; overflow: clip; margin: 0; justify-self: end; border: var(--rule-hair) solid var(--color-rule); }
+.manifesto-case__email video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@media (max-width: 60rem) {
+  .manifesto-case__grid { grid-template-columns: minmax(0, 1fr); }
+  .manifesto-case__email { justify-self: start; }
+}
+
+/* Record: a ruled table under the ink bar; names in the display face. */
+.manifesto-table { width: 100%; border-collapse: collapse; border-top: var(--rule-bar) solid var(--color-ink); }
+.manifesto-table th, .manifesto-table td { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: baseline; }
+.manifesto-table thead th { font: var(--weight-medium) var(--text-sm)/1.2 var(--font-body); color: var(--color-muted); }
+.manifesto-table__name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); text-transform: uppercase; letter-spacing: var(--tracking-display); }
+.manifesto-table td { color: var(--color-ink-2); }
+.manifesto-table__via, .manifesto-table__tbd { color: var(--color-muted); }
+.manifesto-table td:last-child, .manifesto-table th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+@media (max-width: 40rem) {
+  .manifesto-table thead { display: none; }
+  .manifesto-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: var(--space-3); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .manifesto-table th, .manifesto-table td { padding: 0; border: 0; }
+  .manifesto-table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Letter close: the ask at poster size, the address, the red action; the sign-off under the ink bar. */
+.manifesto-close__letter { display: grid; gap: var(--space-5); justify-items: start; }
+.manifesto-close__head { max-width: none; font-size: var(--text-poster); }
+.manifesto-close__address { font-family: var(--font-display); font-size: var(--text-section); text-transform: uppercase; overflow-wrap: anywhere; }
+.manifesto-close__address a { text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); }
+.manifesto-close__sign {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); row-gap: var(--space-4);
+  margin-top: var(--section-gap-s); padding-block: var(--space-6) var(--space-7); border-top: var(--rule-bar) solid var(--color-ink);
+  color: var(--color-ink-2);
+}
+.manifesto-close__links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); justify-content: end; }
+.manifesto-close__links a { color: var(--color-ink-2); }
+@media (max-width: 60rem) { .manifesto-close__sign { grid-template-columns: minmax(0, 1fr); } .manifesto-close__links { justify-content: start; } }

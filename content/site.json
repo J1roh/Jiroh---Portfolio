@@ -1,0 +1,21 @@
+{
+  "brand": "Jiroh",
+  "nav": [
+    {
+      "label": "Work",
+      "href": "/work"
+    },
+    {
+      "label": "Services",
+      "href": "/#services"
+    }
+  ],
+  "cta": {
+    "label": "Enquire",
+    "href": "/enquire"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  }
+}

@@ -1,0 +1,20 @@
+/* Hallmark · shape: Split Studio · genre: atmospheric · theme: Darkroom, amber (manual swap for the deal's Carnival, seed portfolio-jiroh-designer-editor-4d95·0a20eb2f·2026-11-12·r0) · job: hire · draw: 38a13e
+ * hero: Ledge · nav: edge-aligned (swap: the draw's search-led bar has nothing to search) · footer: letter close · imagery: the owner's own work, true colour, as product · signature: the ASCII logo sculpture as the hero's field, lit like a print
+ * axes: dark/display-condensed/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Concept C, Darkroom (Hallmark theme "darkroom", amber colourway): warm print-black ground a step lighter than a
+   print's own black, fibre-white ink, hairline Sofia Sans Extra Condensed capitals over Geist (the owner keeps Geist;
+   the theme's Barlow is not used), zero radius, one amber safelight. Declared on :root while shown. */
+:root[data-scheme="darkroom"] {
+  --scheme: dark;
+  --color-paper: oklch(12.5% 0.008 55); --color-paper-2: oklch(16% 0.009 55); --color-paper-3: oklch(20.5% 0.01 55);
+  --color-ink: oklch(92% 0.012 78); --color-ink-2: oklch(80% 0.012 75); --color-muted: oklch(64% 0.012 65);
+  --color-rule: oklch(29% 0.01 55);
+  --color-accent: oklch(73% 0.15 58); --color-accent-deep: oklch(50% 0.11 52); --color-accent-ink: oklch(12.5% 0.008 55); --color-focus: oklch(73% 0.15 58);
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", ui-sans-serif, sans-serif; --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 0; --rule-hair: 1px;
+  --tracking-display: -0.005em; --display-weight: 200; --grain: 0.07;
+
+  --color-bg: var(--color-paper); --color-surface: var(--color-paper-2); --color-hairline: var(--color-rule);
+  --color-on-ink: var(--color-paper); --color-text: var(--color-ink); --color-text-muted: var(--color-muted);
+  --color-steel: var(--color-muted); --color-field: oklch(27% 0.012 55); --color-tint: var(--color-accent);
+}

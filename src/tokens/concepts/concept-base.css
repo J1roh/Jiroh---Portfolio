@@ -1,0 +1,109 @@
+/* Hallmark · shared base of the three redesign concepts; each concept's tokens file carries its own stamp · v2.0.0 */
+/* Hallmark · dismissed 26b · every control's eight states are set once here on .c-btn; the concept files only restyle the shape */
+/* Hallmark · dismissed 28a · each hero's visual is a canvas, not an image; the first <img> on every concept sits below the fold and may load lazily */
+/* Shared base for the redesign concepts (redesign-v2, 2026-11-12): the Hallmark scale the project lacks, the
+   page canvas, heads, controls and figures. Each concept's own tokens file sets the colours and faces. */
+:root {
+  /* Review chrome only (the concept switcher): the site's navy and mist, tinted, never a concept colour. */
+  --switch-ink: oklch(21% 0.03 250); --switch-ink-2: oklch(32% 0.025 250); --switch-paper: oklch(97% 0.005 240); --switch-focus: oklch(62% 0.03 240);
+  --switch-shadow: 0 2px 12px oklch(10% 0.02 250 / 0.3);
+}
+[data-scheme] {
+  --text-display-s: clamp(2.25rem, 1.2rem + 3.3vw, 3.75rem); /* 60 at 1440 */
+  --space-xl: 2.5rem;    /* 40 */
+  --space-3xl: 6rem;     /* 96 */
+  --space-4xl: 9rem;     /* 144 */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+
+  min-height: 100dvh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color-scheme: var(--scheme);
+  -webkit-font-smoothing: antialiased;
+}
+[data-scheme] ::selection { background: color-mix(in oklab, var(--color-accent) 28%, transparent); color: var(--color-ink); }
+[data-scheme] a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+[data-scheme] h1, [data-scheme] h2, [data-scheme] h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+[data-scheme] h1 { max-width: 20ch; font-size: var(--text-display); }
+[data-scheme] h2 { max-width: 30ch; font-size: var(--text-section); }
+[data-scheme] h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+[data-scheme] p { margin: 0; text-wrap: pretty; }
+[data-scheme] ul, [data-scheme] ol, [data-scheme] dl { margin: 0; padding: 0; }
+[data-scheme] li { list-style: none; }
+[data-scheme] img, [data-scheme] video { display: block; max-width: 100%; height: auto; }
+[data-scheme] .c-lead { max-width: 44ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+[data-scheme] .c-label { font-size: var(--text-sm); color: var(--color-muted); }
+[data-scheme] .c-num { font-variant-numeric: tabular-nums; }
+
+/* Section rhythm: the outer element owns the block padding, the container the width. */
+[data-scheme] .c-section { padding-block: var(--section-gap) 0; scroll-margin-top: var(--space-8); }
+[data-scheme] .c-section--s { padding-top: var(--section-gap-s); }
+[data-scheme] .c-section--l { padding-top: var(--section-gap-l); }
+[data-scheme] .c-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-8); }
+[data-scheme] .c-head--split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--gap-columns); }
+@media (max-width: 60rem) { [data-scheme] .c-head--split { grid-template-columns: minmax(0, 1fr); } }
+
+/* Controls, all eight states: the plain control is outlined, the one primary a page is filled with the accent.
+   Each concept restyles the shape, never the states. */
+[data-scheme] .c-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-5);
+  border: var(--rule-hair) solid var(--color-ink-2); border-radius: var(--radius-card);
+  background: transparent; color: var(--color-ink);
+  font: var(--weight-medium) var(--text-body)/1 var(--font-body);
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-reveal), color var(--dur-short) var(--ease-reveal), border-color var(--dur-short) var(--ease-reveal), transform var(--dur-micro) var(--ease-reveal);
+}
+[data-scheme] .c-btn:hover { background: var(--color-paper-2); border-color: var(--color-ink); }
+[data-scheme] .c-btn:active { transform: translateY(1px); }
+[data-scheme] .c-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+[data-scheme] .c-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+[data-scheme] .c-btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+[data-scheme] .c-btn--primary:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+[data-scheme] .c-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* A picture in its slot: the concept's frame, the work's own proportions. */
+[data-scheme] .c-slot { position: relative; overflow: clip; background: var(--color-paper-2); border-radius: var(--radius-card); }
+[data-scheme] .c-slot > img, [data-scheme] .c-slot > video { width: 100%; height: 100%; object-fit: cover; }
+[data-scheme] .c-slot::after { content: ""; position: absolute; inset: 0; pointer-events: none; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; border-radius: inherit; }
+
+/* Rows under hairlines: the composition most sections share. */
+[data-scheme] .c-rows { border-top: var(--rule-hair) solid var(--color-ink); }
+[data-scheme] .c-rows > * { border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+/* Review chrome (not part of any concept): the switcher pinned bottom right. */
+.concept-switch {
+  position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 400;
+  display: flex; gap: var(--space-3xs, 2px); padding: var(--space-3xs, 2px);
+  border-radius: var(--radius-pill); background: var(--switch-ink); color: var(--switch-paper);
+  box-shadow: var(--switch-shadow);
+  font: var(--weight-medium) var(--text-label)/1 var(--font-sans);
+}
+.concept-switch a { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); color: inherit; text-decoration: none; }
+.concept-switch a[aria-current="page"] { background: var(--switch-paper); color: var(--switch-ink); }
+.concept-switch a:hover { background: var(--switch-ink-2); }
+.concept-switch a[aria-current="page"]:hover { background: var(--switch-paper); }
+.concept-switch a:focus-visible { outline: 2px solid var(--switch-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scheme] .c-btn { transition: background-color var(--dur-short) linear; }
+}

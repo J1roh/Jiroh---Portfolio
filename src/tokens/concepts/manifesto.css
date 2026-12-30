@@ -1,0 +1,22 @@
+/* Hallmark · shape: Feature Stack · genre: editorial · theme: Manifesto (deal 2/3, seed portfolio-jiroh-designer-editor-4d95·0a20eb2f·2026-11-12·r0) · job: hire · draw: 0a2456
+ * hero: Poster · nav: slab · footer: letter close · imagery: the owner's own work, true colour, as product · signature: the red word that changes craft
+ * axes: dark/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Concept B, Manifesto (Hallmark theme "manifesto"): warm near-black ground, warm off-white ink, Anton capitals at
+   poster size over a quiet Geist body (the owner keeps Geist; the theme's Public Sans is not used), hairlines, one
+   heavy ink bar, square edges and one fighting red. Declared on :root while shown (lib/theme/use-concept.ts). */
+:root[data-scheme="manifesto"] {
+  --scheme: dark;
+  --color-paper: oklch(13% 0.01 60); --color-paper-2: oklch(17% 0.011 60); --color-paper-3: oklch(22% 0.012 60);
+  --color-ink: oklch(95% 0.014 85); --color-ink-2: oklch(84% 0.012 80); --color-muted: oklch(64% 0.016 65);
+  --color-rule: oklch(31% 0.014 60);
+  --color-accent: oklch(56% 0.228 28); --color-accent-deep: oklch(49% 0.2 28); --color-accent-text: oklch(64% 0.22 28); --color-accent-ink: oklch(98.5% 0.004 90);
+  --color-focus: oklch(64% 0.22 28);
+  --font-display: "Anton", "Impact", sans-serif; --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 0; --rule-hair: 1px; --rule-bar: 4px;
+  --tracking-display: 0.004em; --display-weight: 400; --lh-tight: 0.9;
+  --text-poster: clamp(4.5rem, 12vw, 13rem);
+
+  --color-bg: var(--color-paper); --color-surface: var(--color-paper-2); --color-hairline: var(--color-rule);
+  --color-on-ink: var(--color-paper); --color-text: var(--color-ink); --color-text-muted: var(--color-muted);
+  --color-steel: var(--color-muted); --color-field: oklch(26% 0.012 60); --color-tint: var(--color-accent-text);
+}

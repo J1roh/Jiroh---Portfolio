@@ -1,0 +1,15 @@
+node_modules
+dist
+*.local
+.env
+.playwright-mcp/
+graphify-out/
+.claude/settings.local.json
+
+# Hallmark render artifacts
+.hallmark/shots/
+.hallmark/shipped.css
+
+# Doctor backups
+*.bak-doctor
+*.blend1

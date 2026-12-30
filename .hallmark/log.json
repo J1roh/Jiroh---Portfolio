@@ -1,0 +1,119 @@
+[
+ {
+  "shape": "Split Studio",
+  "theme": "darkroom",
+  "axes": {
+   "paper": "dark",
+   "type": "display-condensed",
+   "accent": "chromatic-amber"
+  },
+  "hero": "Ledge",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "owner work, true colour",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "ledge|plates|index|sheet|letter",
+  "sections": [
+   "Ledge hero",
+   "Plates (CS 180 clips)",
+   "Index (every piece)",
+   "Sheet",
+   "Letter close"
+  ],
+  "signature": "the ASCII logo sculpture as the hero's field, lit like a print",
+  "waived": [],
+  "prompt": "redesign-v2 concepts (deal seed portfolio-jiroh-designer-editor-4d95, 2026-11-12); original prompt not recorded",
+  "date": "2026-11-13",
+  "mode": "build"
+ },
+ {
+  "shape": "Feature Stack",
+  "theme": "manifesto",
+  "axes": {
+   "paper": "dark",
+   "type": "display-condensed",
+   "accent": "warm"
+  },
+  "hero": "Poster",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "owner work, true colour",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "poster|stack|split|table|letter",
+  "sections": [
+   "Poster hero",
+   "Feature Stack (crafts)",
+   "Case (Game Theory email)",
+   "Record table",
+   "Letter close"
+  ],
+  "signature": "the red word that changes craft",
+  "waived": [],
+  "prompt": "redesign-v2 concepts (deal seed portfolio-jiroh-designer-editor-4d95, 2026-11-12); original prompt not recorded",
+  "date": "2026-11-13",
+  "mode": "build"
+ },
+ {
+  "shape": "Bento Grid",
+  "theme": "studio",
+  "axes": {
+   "paper": "light",
+   "type": "roman-serif",
+   "accent": "warm"
+  },
+  "hero": "Corridor",
+  "nav": "masthead",
+  "footer": "colophon block",
+  "imagery": "owner work 6 pieces",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "corridor|bento|split|rows|split|statement",
+  "sections": [
+   "Corridor hero",
+   "Bento (work)",
+   "Case (Garnier email)",
+   "Rows (crafts)",
+   "Desk",
+   "Close",
+   "Colophon"
+  ],
+  "signature": "the Jiroh mark typed in glyphs as a printer's proof",
+  "waived": [],
+  "prompt": "redesign-v2 concepts (deal seed portfolio-jiroh-designer-editor-4d95, 2026-11-12); original prompt not recorded",
+  "date": "2026-11-12",
+  "mode": "build"
+ },
+ {
+  "shape": "index-led portfolio",
+  "theme": "design.md (locked)",
+  "axes": {
+   "paper": "navy",
+   "type": "Geist",
+   "accent": "none"
+  },
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "owner work 11 files",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "stage|grid|showcase|split|table|statement",
+  "sections": [
+   "Stage hero",
+   "Grid (emails)",
+   "Showcase (motion)",
+   "Split (graphics)",
+   "Table (video)",
+   "Statement close"
+  ],
+  "signature": "real email at native width on a sheet",
+  "waived": [
+   "7b"
+  ],
+  "prompt": "rebuild my website from scratch. simplicity yet shows my skills",
+  "date": "2026-11-07",
+  "mode": "build"
+ }
+]
